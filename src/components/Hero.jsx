@@ -1,4 +1,5 @@
 import React from "react";
+import curriculo from "../assets/Curriculo_Caua_Diniz.pdf";
 
 export default function Hero() {
   return (
@@ -38,7 +39,7 @@ export default function Hero() {
             onMouseLeave={e => { e.target.style.borderColor="var(--border-strong)"; e.target.style.color="var(--text-muted)"; }}>
             Ver projetos
           </a>
-          <a href="/src/assets/Curriculo_Caua_Diniz.pdf"
+          <a href={curriculo}
             style={{ padding:"0.9rem 1.5rem", borderRadius:"8px", border:"1px solid var(--border)", color:"var(--text-subtle)", textDecoration:"none", fontSize:"0.875rem", transition:"all 0.2s" }}
             onMouseEnter={e => { e.target.style.borderColor="var(--accent)"; e.target.style.color="var(--accent)"; }}
             onMouseLeave={e => { e.target.style.borderColor="var(--border)"; e.target.style.color="var(--text-subtle)"; }}>
