@@ -1,14 +1,14 @@
 import React from "react";
 
 const PROJECT = {
-  title: "Sistema de Gestão para Clínicas e Terapeutas",
-  description: "Sistema desktop que substitui papel e planilha. Guarda sessões, histórico dos pacientes, e gera laudo em PDF ou Word com um clique. Feito pra clínicas e psicólogos autônomos.",
+  title: "naHora: agendamento e gestão para negócios com horário marcado",
+  description: "Plataforma multi-tenant para barbearias, salões e clínicas. Cada negócio tem sua própria agenda, equipe, clientes e serviços, com uma página pública onde o cliente vê só os horários livres de cada profissional.",
   benefits: [
-    "Laudo pronto em segundos",
-    "Histórico do paciente num lugar só",
-    "Documento sai pronto em PDF ou Word",
+    "Agendamento online com os horários reais de cada profissional",
+    "Comissões, faturamento e faltas em um painel",
+    "Planos mensais para clientes com controle de créditos",
   ],
-  repo: "https://github.com/cauaadev/geradorDeRelatorios",
+  repo: "https://github.com/cauaadev/naHora-backEnd",
 };
 
 export default function Projects() {
