@@ -1,39 +1,50 @@
 import React, { useState } from "react";
+import curriculo from "../assets/Curriculo_Caua_Diniz.pdf";
 
 const projects = [
+  {
+    id: "nahora",
+    name: "naHora",
+    status: "em desenvolvimento",
+    description: "Plataforma multi-tenant de agendamento para barbearias, salões e clínicas. Agenda por profissional, página pública de agendamento, planos mensais para clientes e painel com faturamento e comissões.",
+    repos: [
+      { label: "Backend", url: "https://github.com/cauaadev/naHora-backEnd" },
+      { label: "Frontend", url: "https://github.com/cauaadev/naHoraFrontend" },
+    ],
+    shots: [
+      { src: "/screenshots/barbearia-dashboard.jpeg", caption: "Painel com agendamentos, clientes e serviços do dia." },
+      { src: "/screenshots/barbearia-agenda.jpeg", caption: "Agendamentos com status e ações rápidas." },
+      { src: "/screenshots/barbearia-servicos.jpeg", caption: "Catálogo de serviços com preço e duração." },
+    ],
+  },
+  {
+    id: "url-shortener",
+    name: "URL Shortener",
+    status: "no ar",
+    description: "Encurtador de links no Google Cloud. Roda no Cloud Run com dados no Firestore, infraestrutura em Terraform e deploy automatizado com GitHub Actions.",
+    repos: [
+      { label: "Código", url: "https://github.com/cauaadev/url-shortener" },
+    ],
+    shots: [
+      { src: "https://raw.githubusercontent.com/cauaadev/url-shortener/main/docs/arquitetura.svg", caption: "Arquitetura: Cloud Run, Firestore, Terraform e GitHub Actions." },
+    ],
+  },
   {
     id: "gerador",
     name: "Gerador de Relatórios",
     status: "em uso na Hori Consultoria",
-    description: "Sistema desktop pra clínicas e psicólogos autônomos. Gera laudo em PDF ou Word a partir das sessões.",
-    repos: [
-      { label: "Código", url: "https://github.com/cauaadev/geradorDeRelatorios" },
-    ],
+    description: "Sistema desktop para clínicas e psicólogos autônomos. Gera laudo em PDF ou Word a partir das sessões.",
+    repos: [],
     shots: [
-      { src: "/screenshots/gerar-relatorio.jpeg", caption: "Tela de gerar laudo a partir dos dados da sessão." },
-      { src: "/screenshots/historico.jpeg", caption: "Histórico dos relatórios já emitidos, com filtros." },
+      { src: "/screenshots/gerar-relatorio.jpeg", caption: "Geração de laudo a partir dos dados da sessão." },
+      { src: "/screenshots/historico.jpeg", caption: "Histórico dos relatórios emitidos, com filtros." },
       { src: "/screenshots/pacientes.jpeg", caption: "Cadastro de paciente com diagnóstico e CID." },
-    ],
-  },
-  {
-    id: "barbearia",
-    name: "Sistema de Barbearia",
-    status: "em desenvolvimento",
-    description: "Painel web pra barbearia. Gerencia agenda, serviços, equipe e clientes. Frontend em React, backend em Java/Spring.",
-    repos: [
-      { label: "Frontend", url: "https://github.com/cauaadev/frontEndBarberShop" },
-      { label: "Backend", url: "https://github.com/cauaadev/backendBarberShop" },
-    ],
-    shots: [
-      { src: "/screenshots/barbearia-dashboard.jpeg", caption: "Dashboard com agendamentos, clientes e serviços do dia." },
-      { src: "/screenshots/barbearia-agenda.jpeg", caption: "Lista de agendamentos com status e ações rápidas." },
-      { src: "/screenshots/barbearia-servicos.jpeg", caption: "Catálogo de serviços com preço e descrição." },
     ],
   },
 ];
 
 export default function About() {
-  const [activeId, setActiveId] = useState("gerador");
+  const [activeId, setActiveId] = useState("nahora");
   const active = projects.find(p => p.id === activeId);
 
   return (
@@ -53,7 +64,7 @@ export default function About() {
               Você não precisa entender de tecnologia. Só precisa saber o que quer resolver.
             </p>
             <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap" }}>
-              {[["LinkedIn","https://www.linkedin.com/in/cauadiniz/"],["GitHub","https://github.com/cauaadev"],["Currículo","/src/assets/Curriculo_Caua_Diniz.pdf"]].map(([label,href]) => (
+              {[["LinkedIn","https://www.linkedin.com/in/cauadiniz/"],["GitHub","https://github.com/cauaadev"],["Currículo",curriculo]].map(([label,href]) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer"
                   style={{ padding:"0.6rem 1.25rem", borderRadius:"8px", border:"1px solid var(--border-strong)", color:"var(--text-muted)", textDecoration:"none", fontSize:"0.85rem", transition:"all 0.2s" }}
                   onMouseEnter={e => { e.target.style.borderColor="var(--accent)"; e.target.style.color="var(--accent)"; }}
@@ -92,7 +103,7 @@ export default function About() {
 
             {active.shots.length > 0 ? (
               <>
-                <a href={active.repos[0].url} target="_blank" rel="noreferrer"
+                <a href={active.repos[0]?.url ?? active.shots[0].src} target="_blank" rel="noreferrer"
                   style={{ display:"block", borderRadius:"12px", overflow:"hidden", border:"1px solid var(--border)", background:"var(--card-bg)", transition:"border-color 0.2s" }}
                   onMouseEnter={e => e.currentTarget.style.borderColor="var(--accent)"}
                   onMouseLeave={e => e.currentTarget.style.borderColor="var(--border)"}>
@@ -106,7 +117,7 @@ export default function About() {
                 {active.shots.length > 1 && (
                   <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"1rem" }}>
                     {active.shots.slice(1).map(s => (
-                      <a key={s.src} href={active.repos[0].url} target="_blank" rel="noreferrer"
+                      <a key={s.src} href={active.repos[0]?.url ?? s.src} target="_blank" rel="noreferrer"
                         style={{ display:"block", borderRadius:"12px", overflow:"hidden", border:"1px solid var(--border)", background:"var(--card-bg)", transition:"border-color 0.2s" }}
                         onMouseEnter={e => e.currentTarget.style.borderColor="var(--accent)"}
                         onMouseLeave={e => e.currentTarget.style.borderColor="var(--border)"}>
